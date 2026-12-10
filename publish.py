@@ -45,6 +45,7 @@ def main():
                     help="extra assets (e.g. boot.img, vendor_boot.img); a .sha256 is written for each")
     ap.add_argument("--name", help="published zip name (default Neo-<ver>-<date>-<device>.zip)")
     ap.add_argument("--title", help="release title (default 'Neo <ver> <date> (<device>)')")
+    ap.add_argument("--tag", help="release tag (default <device>-<ver>-<date>; set it for a respin of the same date)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -70,7 +71,7 @@ def main():
 
     if not os.path.isfile(a.changelog):
         sys.exit(f"changelog not found: {a.changelog}")
-    tag = f"{device}-{version}-{date}"
+    tag = a.tag or f"{device}-{version}-{date}"
     url = f"https://github.com/{a.org}/{a.repo}/releases/download/{tag}/{name}"
     cl_rel = f"changelogs/{tag}.md"
     os.makedirs(os.path.join(here, "changelogs"), exist_ok=True)
