@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--name", help="published zip name (default Neo-<ver>-<date>-<device>.zip)")
     ap.add_argument("--title", help="release title (default 'Neo <ver> <date> (<device>)')")
     ap.add_argument("--tag", help="release tag (default <device>-<ver>-<date>; set it for a respin of the same date)")
+    ap.add_argument("--display-version",
+                    help="version shown on the Updater card, e.g. '0.5.1 Beta' (default <ver>); display only")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -80,7 +82,7 @@ def main():
     entry = {
         "datetime": int(md["post-timestamp"]),
         "type": rtype.lower(),
-        "version": version,
+        "version": a.display_version or version,
         "files": [{
             "filename": name,
             "sha256": digest,
